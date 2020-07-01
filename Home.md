@@ -1,5 +1,29 @@
-# nigeLab #
+# `nigeLab` #
+> *Neurophysiological analysis tools by engineers, for physiologists.*
 
-***
+## Project ##
+We built a package for **Matlab** that organizes and tracks experimental data and metadata. You can easily access your data through an intuitive [GUI](UI_Main) or develop and execute batch processing using [command line methods](nigeLab_Tank). The core of this software is a customizable [data structure](nigeLab) that can be easily [initialized](Startup_Init).
 
-![catLab](https://github.com/m053m716/ePhys_packages/blob/KUMC/%2BnigeLab/img/nigelCat.jpg)
+### What can be done with `nigeLab`?
+* **Preprocessing:** 
+  + data extraction (so far from Intan and TDT but easily expandible)
+  + fast filtering algorithms for [spike](Block_doUnitFilter) and [LFP](Block_doLFPExtraction) detection
+    - extensible for parallel computing
+    - remote job submission capabilities
+  + spike detection and sorting (with [auto-clustering](Block_doAutoClustering) and [curation tools](UI_Sort))
+  + [Metadata](nigeLab_Parsing) tracking for easily comparing combinations of experimental factors
+
+### Can I use `nigeLab`?
+* We have not tested all use-cases; in general requirements are:
+  + **Windows** OS
+  + Matlab R2017a
+    - Signal Processing Toolkit
+    - Parallel Computing Toolkit (Optional)
+    - Wavelet Toolkit (Optional)
+
+### What's **[in progress](Home_Updates)**?
+  * Spike train analyses (rasters, PETH, correlograms, population dynamics, mutual information)
+  * LFP analyses (phase/amplitude coupling, MEM spectrogram estimation)
+  * Spike / LFP analysis
+  * Statistics
+  * Automatic reporting
