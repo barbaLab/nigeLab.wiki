@@ -1,11 +1,30 @@
-# Contributor Guidelines
+# Contributing
 Part of the impetus behind developing **`nigeLab`** was to facilitate the exchange of analytical techniques between members of the KUMC and IIT groups. Having a unified framework for development would mean that analyses would be more reproducible, without multiple engineers re-inventing the same methods, while simultaneously providing a good on-boarding tool for new students. 
 
 We are more than happy for others to contribute to **`nigeLab`**. The following are standards and practices we have established, so if you would like to contribute, please try to adhere to the conventions described below (otherwise Nigel gets grumpy).
 
+---
+
+## `Wiki` ##
+
+The easiest way to contribute is by adding to this `wiki`, particularly if you don't want to mess around with the code. This will be particularly helpful as `nigeLab` gets off the ground, when the first users are experimenting with getting their own work-flow up and running. A particularly helpful area to expand on would be by adding **concrete work-flow examples**, which should then be linked to from **[Walkthroughs](Walkthroughs)**. 
+
+To help out with the `wiki`, take the following steps:
+
+1. **Clone** this `wiki` locally. You should end up with a folder that has all the `wiki` pages in it as `*.md` files, with that folder ending in `.wiki`. 
+   * We recommend using **[GitKraken](https://www.gitkraken.com/)** as a Git user-interface, since it has a fun squid icon.
+2. *(Optional)* You might want to download a text editor that makes previewing the `wiki` edits in `*.md` easier, if you don't have one.
+   * We recommend using **[Typora](https://typora.io/)**, then opening the `.wiki` **folder** so you can see all the pages as files in the navbar on the left.
+   * Having an editor like **[Typora](https://typora.io/)** will also make it easier to check links, preview formatting, etc.
+3. Depending on what you're doing:
+   * **Modifying an existing `wiki` page.** If you are making modifications to an existing page, then just open that `*.md` file, add changes, and save it.
+   * **Creating a new `wiki` page.** Simply create the new page as a `*.md` file. When considering the page name, which will serve as a means to link that page to the overall `wiki` structure, please consider using a "hierarchical" naming convention. For example, if it will be linked in the Side navigation bar (`_Sidebar.md`), then consider a nested naming convention depending on the section it's going under. "Nesting" for file names of `.wiki` pages uses the `_` delimiter (like a lot of things in `nigeLab`). `Home.md` and `Home_[page].md` are examples of this naming strategy.
+     * **Direct references to `nigeLab` methods.** Please, if a name directly references a `nigeLab` method, refer to the naming scheme used for `nigeLab.md` and `nigeLab_Block.md`, etc.
+4. Once you've made whatever changes you wish to add to the `wiki`, submit a **Pull Request** from your local `wiki` repository. Then we can approve changes and add your contribution to the `wiki`. Thanks!
+
 ***
 
-## Code Guidelines
+## `Code`
 We aren't super strict about coding guidelines, but there are a few practices that we are trying to enforce currently.
 
 ### What Goes Where?
@@ -64,7 +83,7 @@ Any file in `+defaults` should return a struct, `pars`, which has the relevant (
 ***
 
 
-## Git Guidelines
+## `GitHub`
 
 
 ### Issues
