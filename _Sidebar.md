@@ -10,10 +10,12 @@
 ---
 ### [Getting Started](Home_Startup) ###
 * **[Install](Startup_Install)**
-  + [Demo](Startup_Install_Demo)
-  + [Common Issues](Startup_Install_Debug)
+  * [Git-LFS](Config_GitLFS)
+  * [Demo](Startup_Install_Demo)
+  * [Common Issues](Startup_Install_Debug)
 * **[Initialize Your Data](Startup_Init)**
 * **[Indexing Shortcuts](Startup_Shortcuts)**
+* **[Configuration Troubleshooting](Config_defaults)**
 ---
 ### [User Interfaces](Home_UI) ###
 * **[nigelDash](UI_Main)**
