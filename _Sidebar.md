@@ -1,4 +1,4 @@
-[<img src="https://github.com/m053m716/img_docs/blob/master/nigeLab/Nigel.png" style="height:250px; width:250px" />](Home)
+[<img src="https://raw.githubusercontent.com/m053m716/img_docs/master/nigeLab/Nigel.png" style="height:250px; width:250px" />](Home)
 
 ### [[Home]] ###
 * [Overview](Home_Overview)
@@ -16,6 +16,7 @@
 * **[Initialize Your Data](Startup_Init)**
 * **[Indexing Shortcuts](Startup_Shortcuts)**
 * **[Configuration Troubleshooting](Config_defaults)**
+* **[Walkthroughs](Walkthroughs)**
 ---
 ### [User Interfaces](Home_UI) ###
 * **[nigelDash](UI_Main)**
