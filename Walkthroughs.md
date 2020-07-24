@@ -4,3 +4,4 @@ A list of example use-cases for `nigeLab`, where objects are created and manipul
 
 * **[Video Scoring](Walkthroughs_VideoScoring)**
 * **[Preview Analyzed Data](Walkthroughs_PreviewChannels)**
+* **[Quickview Processing Steps](Walkthroughs_VerifyProcessingSteps)**
