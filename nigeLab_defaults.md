@@ -65,7 +65,7 @@ Please do not change the colors! **Nigel** would be sad! In all seriousness, thi
 To see a list of all color shortcuts, enter:
 > ```matlab
 > nigeLab.defaults.nigelColors('help');
-> ```  
+> ```
 
 ### [`Notifications.m`](nigeLab_defaults_Notifications) ###
 Parameters for notifying the end-user via the Command Window or "progress" interfaces are located here. There are also some parameters, such as `pars.DBLoc` and `pars.DBFile` that are for troubleshooting and debugging on the Remote if needed. It should be unlikely that there is much need to change parameters in this file frequently.
@@ -76,9 +76,9 @@ This contains parameters for use with various kinds of graphical `plot` methods.
 * Click **[here](nigeLab_defaults_Plot)** for a list of all parameters and more-detailed explanations.  
 
 ### [`Probe.m`](nigeLab_defaults_Probe) ###
-There are not very many parameters to change here, but one that may change depending on your local machine configuration is **`pars.ElectrodesFolder`**, which is the folder containing _probe configuration files_ used for all recordings. The general strategy is that the probe metadata (e.g. the `ProbeID`) is associated with each recording in some way (this can be done using the `nigeLab.libs.NotesUI` in [`nigeLab.Block/takeNotes()`](Block_takeNotes), for example). The `ProbeID` then allows you to associate a _probe configuration file_ with a specific `nigeLab.Block`. A default `Probes.xlsx` file is provided in `~/+defaults/` to show what a probe configuration file might look like. This file is also used as the default in initializing new _probe configuration files_ when the metadata parsing cannot find a probe matching the `ProbeID` associated with your `nigeLab.Block`.  
-  
-For more information, click **[here](nigeLab_Parsing_Probes)** to read about setting up _probe configuration files_ and how this information is associated with your data. 
+There are not very many parameters to change here, but one that may change depending on your local machine configuration is **`pars.ElectrodesFolder`**, which is the folder containing _probe configuration files_ used for all recordings. The general strategy is that the probe meta-data (e.g. the `ProbeID`) is associated with each recording in some way (this can be done using the `nigeLab.libs.NotesUI` in [`nigeLab.Block/takeNotes()`](Block_takeNotes), for example). The `ProbeID` then allows you to associate a _probe configuration file_ with a specific `nigeLab.Block`. A default `Probes.xlsx` file is provided in `~/+defaults/` to show what a probe configuration file might look like. This file is also used as the default in initializing new _probe configuration files_ when the metadata parsing cannot find a probe matching the `ProbeID` associated with your `nigeLab.Block`.  
+
+For more information, click **[here](nigeLab_Syntax_Probes)** to read about setting up _probe configuration files_ and how this information is associated with your data. 
 * Click **[here](nigeLab_defaults_Probe)** for a list of all parameters and more-detailed explanations.  
 
 ### [`Queue.m`](nigeLab_defaults_Queue) ###
@@ -123,4 +123,5 @@ This is more of a utility than anything; basically it just makes sure that the f
 
 ### [`Video.m`](#nigeLab_defaults_Video) ###
 Defaults for parsing `VidStreams` (`Videos` **[FieldType](nigeLab_Concepts_FieldType)**) are set in this file. At a high-level, it is important that the dynamic variables (and associated data) parsed from your video file naming convention match up to those parsed from your `Block` naming convention, or `nigeLab` will not be able to associate the correct video files to your electrophysiological recordings. Click **[here](nigeLab_Parsing_VidStreams)** for details about how to configure the relevant variables.
+
 * Click **[here](nigeLab_defaults_Video)** for a list of all parameters and more-detailed explanations.   
