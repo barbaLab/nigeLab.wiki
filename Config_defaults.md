@@ -22,10 +22,10 @@ In order of importance (where you might look first).
 This file contains a number of important parameters that seem to get changed sometimes between projects ongoing at KUMC & IIT. Among those are:
 
 * `pars.SavelocDefault` (line 25; can be important if drive mappings are not set up)
-* `pars.DynamicVarExp` (line 74; see explanation starting on line 29, or **[here]()**)
-* `pars.NamingConvention` (line 79; see explanation starting on line 29, or **[here](nigeLab_Parsing_Block)**)
-* `pars.SpecialMeta.SpecialVars` (line 92; see explanation **[here](nigeLab_Suggestions_Naming)**)
-* `pars.VarExprDelimiter` (line 110; see explanation **[here](nigeLab_Suggestions_Naming)**)
+* ~~`pars.DynamicVarExp` (line 74; see explanation starting on line 29, or **[here]()**)~~
+* `pars.NamingConvention` (line 79; see explanation starting on line 29, or **[here](nigeLab_Suggestions_Naming)**)
+* `pars.SpecialMeta.SpecialVars` (line 92; see explanation **[here](nigeLab_Parsing_Block)**)
+* `pars.VarExprDelimiter` (line 110; see explanation **[here](nigeLab_Parsing_Block)**)
 
 *Note: these parameters are essentially repeated in **Animal.m** and **Tank.m**, so those should be checked as well.*
 
