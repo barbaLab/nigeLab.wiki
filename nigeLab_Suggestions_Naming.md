@@ -1,16 +1,9 @@
 ## Filename considerations
 For `nigeLab`, the two essential identifiers that must be parsed from the filename are:
+
 * `AnimalID` - an identifier that indicates which animal the recording was taken from
-* `BlockID` - an identifier or tag that indicates what recording it is  
-Suggested naming schemes with 'R20-01' for `AnimalID` and '0' for `BlockID` with a date might look like 'R20-01_0_2020_06_21'
-You can set up your naming convention under **[`Block.m`](nigeLab_Parsing_Block)**, but there is also a **[GUI](nigeLab_namingConfigurator)** that will help you rename your recordings if the names do not match the defaults set in the file
+* `BlockID` - a tag that identifies each unique recording  
 
-## About `SpecialMeta`
+Each piece of metadata (i.e. date, recording number, etc.) should be separated by a delimiter like `'_'` and will become a variable in `Block.m` under `pars.NamingConvention`. A naming scheme with 'R20-01' as the animal ID and '0' as a recording ID with additional fields for year, month, and day might look like 'R20-01_2020_06_21_0'. Importantly, the `BlockID` should be constructed, by combining the generic recording ID and date for example, in **[`Block.m`](nigeLab_Parsing_Block)** using the `SpecialMeta` parameters to produce a more specific identifier.
 
-The `pars.Block.SpecialMeta` structure lists the field names that have "special" parsing under `pars.Block.SpecialMeta.SpecialVars`. These designated fields should have the following sub-fields:
-
-* `.vars` : What variables (parsed from the filename using `pars.NamingConvention`) should be included in creating the new field identifier?
-* `.cat` : How are the parsed variables that go into the identifier concatenated? (Typically, `'-'` is good)
-
-These "special" metadata use the `VarExprDelimiter` cell array to split up the "special variables" into corresponding metadata; that way if there is a "coarse" parsing (e.g. using '_' to denote variables that correspond to some fixed thing like a video angle or trial block metadata), each "coarse" element can have a "nested" fine element (e.g. if the coarse parsed variable value is 'Left-A', the "fine" parsed variable values are 'Left' and 'A').
-
+*Note:* You can set up your naming convention in `Block.m`, but there is also a **[GUI](nigeLab_namingConfigurator)** that will help you rename your recordings if the names do not match the defaults set in the file
