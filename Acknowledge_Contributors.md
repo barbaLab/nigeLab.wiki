@@ -23,7 +23,7 @@
 
 ### Page Hayley ###
 * **Graduate Student**, University of Kansas Medical Center
-  + _Artwork!_  
+  + _Test deployment, documentation, artwork!_    
 
 ### David Bundy ###
 * **Post-Doctoral Fellow**, University of Kansas Medical Center
