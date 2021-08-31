@@ -1,9 +1,9 @@
 # `nigelDash` #
 > _A UI that runs as fast as Nigel dashes during "the zoomies."_
 
-![interface](https://user-images.githubusercontent.com/65619543/131543954-e1b9712e-bb1b-4477-937c-0856daf1770a.png){:target="_blank"}
+![interface](https://user-images.githubusercontent.com/65619543/131543954-e1b9712e-bb1b-4477-937c-0856daf1770a.png)
 
-## Opening the nigelDash GUI will allow you to select processing steps one by one—
+* Opening the nigelDash GUI will allow you to select processing steps one by one—
 `tankObj.nigelDash;`
 * Right-clicking on an animal (left panel of GUI) will open a drop-down menu of [processing steps](nigeLab_Block#domethods) which often must be run in order as many are dependent on previous processes
 * Clicking any process in the drop-down menu will automatically run the function for all blocks in the parent animal folder and will re-write any previous files of that type
