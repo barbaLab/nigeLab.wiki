@@ -1,3 +1,7 @@
+require 'kramdown'
+
+Kramdown::Document.new(text).to_html
+
 # `nigelDash` #
 > _A UI that runs as fast as Nigel dashes during "the zoomies."_
 
