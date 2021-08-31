@@ -1,7 +1,3 @@
-## Requirements ##
-* Most of the development for `nigeLab` was done on **Windows** machines, so it's not guaranteed to work for Unix-based OS.
-* The GUI uses the [Widgets Toolbox](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox) which is compatible with Matlab R2017a to any release. Therefore we encourage users to upgrade their Matlab version accordingly.
-
 # User Interfaces #
 * **[nigelDash](UI_Main)**
   + [Tutorial](UI_Main#Tutorial)
@@ -22,3 +18,6 @@
     - [Shortcuts](UI_Video_TrialExport_Shortcuts)
   + [Scoring](UI_Video_Scoring)
     - [Shortcuts](UI_Video_Scoring_Shortcuts)
+## Requirements ##
+* Most of the development for `nigeLab` was done on **Windows** machines, so it's not guaranteed to work for Unix-based OS.
+* The GUI uses the [Widgets Toolbox](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox) which is compatible with Matlab R2017a to any release. Therefore we encourage users to upgrade their Matlab version accordingly.
