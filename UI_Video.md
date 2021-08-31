@@ -6,13 +6,16 @@
 ## Tutorial
 
 ### Set-up and file association
-* Set the event structure in +defaults\Event.m
-** As a default, there are pars.BeginTrial and pars.EndTrial structures which can be used to indicate the start and stop of a reach trial based on the digital input from the behavioral box. You can change the names of these, the digital signals used to indicate an event, or whether that signal should be high/low/etc.  
-Make sure the name you are using for the digital input matches the naming scheme contained in the blockObj and not the file name you are referencing. You can check by typing blockObj.Streams.DigIO(1) in the command window.
-	Change the settings to pair video naming scheme with corresponding blocks under +defaults\Video.m 
-Set the following field as true and input either the experimental or animal folder containing the videos
-pars.HasVideo = true;
-pars.VidFilePath = ‘K:\Rat\Video\UnilateralReach\PH\R20-99’
+
+#### Set the event structure in `+defaults\Event.m`
+* As a default, there are `pars.BeginTrial` and `pars.EndTrial` structures which can be used to indicate the start and stop of a trial based on a digital input. You can change the names of these, the digital signals used to indicate an event, or whether that signal should be high/low/etc.  
+* Make sure the name you are using for the digital input matches the naming scheme contained in the blockObj-- `blockObj.Streams.DigIO(1)` 
+
+#### Pair videos to corresponding blocks under `+defaults\Video.m`
+* Set `pars.HasVideo = true;` and input the folder containing the videos under `pars.VidFilePath`
+
+
+
 Next, pars.UniqueKey.vars should have the information from the video metadata that matches the metadata contained in the recording name and pars.NamingConvention works to save the metadata from the entire video name (for reference, see the set-up section). You can also save a special variable like before. 
 	Run program to match the videos to the respective block. The correct set-up above is key here.
 blockObj.initVideos 
