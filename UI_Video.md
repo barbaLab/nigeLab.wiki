@@ -4,7 +4,7 @@
 ![image](https://user-images.githubusercontent.com/65619543/131574052-43daed5a-999e-4966-b0ee-90a7895a8b00.png)
 
 ## Tutorial
-[*Skip to GUI*](Editing UI_Video#Video Alignment)
+[Skip to GUI](Editing UI_Video#Video Alignment)
 
 ### Set-up and file association
 
