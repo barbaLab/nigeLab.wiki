@@ -1,5 +1,5 @@
 # `Naming Configurator` #
-> _Helps parse file names for metadata and special variables_/
+> _Helps parse file names for metadata and special variables_
 
 ![image](https://user-images.githubusercontent.com/65619543/131566408-ccfaf0b1-538e-46d1-ab66-a5b7e7a3233d.png)
 
