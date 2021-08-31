@@ -20,11 +20,15 @@
 ---
 ### [User Interfaces](Home_UI) ###
 * **[nigelDash](UI_Main)**
-  + [Tutorial](UI_Main_Tutorial)
+  + [Tutorial](UI_Main#Tutorial)
+* **[Naming Configuration](UI_NameConfig)**
+  + [Tutorial](UI_NameConfig#Tutorial)
+* **[Spike Detection](UI_SD)**
+  + [Tutorial](UI_SD#Tutorial)
 * **[Spike Sorting](UI_Sort)**
-  + [Tutorial](UI_Sort_Tutorial)
-  + [Shortcuts](UI_Sort_Shortcuts)
-* **[Video](UI_Video)**
+  + [Tutorial](UI_Sort#Tutorial)
+  + [Shortcuts](UI_Sort#Shortcuts)
+* **[Video Interface](UI_Video)**
   + [Tutorial](UI_Video_Tutorial)
   + [Manual Alignment](UI_Video_AlignManual)
     - [Shortcuts](UI_Video_AlignManual_Shortcuts)
