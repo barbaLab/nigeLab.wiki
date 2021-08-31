@@ -1,13 +1,15 @@
 # `nigelDash` #
 > _A UI that runs as fast as Nigel dashes during "the zoomies."_
 
-## Requirements ##
-* Most of the development for `nigeLab` was done on **Windows** machines, so it's not guaranteed to work for Unix-based OS.
-* The GUI uses the [Widgets Toolbox](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox) which is compatible with Matlab R2017a to any release. Therefore we encourage users to upgrade their Matlab version accordingly.
+![interface](https://user-images.githubusercontent.com/65619543/131543954-e1b9712e-bb1b-4477-937c-0856daf1770a.png)
 
-## Useful GUI interfaces: ##
-1.  [Naming Configuration](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox)
-2.  [nigelDash (main interface)](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox)
-3.  [Spike Identification](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox)
-4.  [Spike Clustering](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox)
-5.  [Video Scoring and Alignment](https://it.mathworks.com/matlabcentral/fileexchange/66235-widgets-toolbox)
+## Tutorial
+* Opening the nigelDash GUI will allow you to select processing steps one by one—
+`tankObj.nigelDash;`
+* Right-clicking on an animal (left panel of GUI) will open a drop-down menu of [processing steps](nigeLab_Block#domethods) which often must be run in order as many are dependent on previous processes
+* Clicking any process in the drop-down menu will automatically run the function for all blocks in the parent animal folder and will re-write any previous files of that type
+* A progress bar should appear for each block showing the task completion
+* A bell will ring with a successful completion, you can also check by opening the respective processed data folder to make sure it is populated 
+* Right-clicking on a single block instead (shown as ‘0’) will run the process for that block alone
+* Selecting a block will also show dark green bars in the center panel representing each channel on that block which will turn light green as each step is complete, whereas at the animal level it will show each block
+* Make sure to ‘x’ off each task successively or the next step will not run
