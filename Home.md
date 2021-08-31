@@ -2,7 +2,7 @@
 > *Neurophysiological analysis tools by engineers, for physiologists.*
 
 ## Project ##
-We built a package for **Matlab** that organizes and tracks experimental data and metadata. You can easily access your data through an intuitive **[GUI](UI_Main)** or develop and execute batch processing using **[command line methods](nigeLab_Tank)**. The core of this software is a customizable **[data structure](nigeLab)** that can be easily **[initialized](Startup_Init)**.
+We built a package for **Matlab** that organizes and tracks experimental data and metadata. You can easily access your data through an intuitive **[GUI](UI_Main)** or develop and execute batch processing using command line methods. The core of this software is a customizable **[data structure](nigeLab)** that can be easily **[initialized](Startup_Init)**.
 
 ### What can be done with `nigeLab`?
 * **Preprocessing:** 
