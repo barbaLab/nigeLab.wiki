@@ -18,7 +18,7 @@
   + _Troubleshoot deployment, setup, installation_  
 
 ### Alberto Averna ###
-* **Post-Doctoral Fellow**, <???>
+* **Post-Doctoral Fellow**, Università degli Studi di Milano
   + _Test deployment, particularly on Sort interface_  
 
 ### Page Hayley ###
