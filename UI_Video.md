@@ -9,24 +9,27 @@
 
 #### Set the event structure in `+defaults\Event.m`
 * As a default, there are `pars.BeginTrial` and `pars.EndTrial` structures which can be used to indicate the start and stop of a trial based on a digital input. You can change the names of these, the digital signals used to indicate an event, or whether that signal should be high/low/etc.  
-* Make sure the name you are using for the digital input matches the naming scheme contained in the blockObj-- `blockObj.Streams.DigIO(1)` 
+* Make sure the name you are using for the digital input matches the stream name contained in the blockObj-- `blockObj.Streams.DigIO(1)` 
 
-#### Pair videos to corresponding blocks under `+defaults\Video.m`
+#### Match videos to corresponding blocks under `+defaults\Video.m`
 * Set `pars.HasVideo = true;` and input the folder containing the videos under `pars.VidFilePath`
+* `pars.UniqueKey.vars` should have the metadata from the video name that matches the metadata contained in the recording name 
+* `pars.NamingConvention` works to save the metadata from the video name similar to that done with parsing the initial tank [file name set-up](nigeLab_Suggestions_Naming)
+#### Run `blockObj.initVideos` to pair the videos to the respective block in pars
+* Check `blockObj.Cameras` for correct assignment which should result in a structure under the Meta property  with the number of cameras by the total number videos 
+#### Alternatively, you can pair them manually
 
+`path = fullfile('K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder','R20-99_2020_1_11_0_Left_A_0.mp4');`
 
+`camObj = nigeLab.libs.nigelCamera(blockObj,{path});`
 
-Next, pars.UniqueKey.vars should have the information from the video metadata that matches the metadata contained in the recording name and pars.NamingConvention works to save the metadata from the entire video name (for reference, see the set-up section). You can also save a special variable like before. 
-	Run program to match the videos to the respective block. The correct set-up above is key here.
-blockObj.initVideos 
-	You can check if it correctly associated the videos to the file and it should return under the Meta property a structure with the number of cameras you used for the block by the total number videos. If it’s empty, the set-up was likely incorrect.
- 	blockObj.Cameras 
-	Alternately, you can do it manually
-path = fullfile('K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder','R20-99_2020_1_11_0_Left_A_0.mp4');
-camObj = nigeLab.libs.nigelCamera(blockObj,{path});
 or with multiple video files for the block
-path = {'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_0.mp4', 'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_1.mp4'};
-camObj = nigeLab.libs.nigelCamera(blockObj, path);
+
+`path = {'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_0.mp4', 
+'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_1.mp4'};`
+
+`camObj = nigeLab.libs.nigelCamera(blockObj, path);`
+
 	Run the event detection function to automatically recognize trials based on the digital input you set in +defaults\Event.m as the default. This will make it easier to go from trial to trial and help speed up scoring.
 blockObj.doEventDetection
 
