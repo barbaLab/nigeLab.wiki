@@ -4,9 +4,24 @@
 ![image](https://user-images.githubusercontent.com/65619543/131574052-43daed5a-999e-4966-b0ee-90a7895a8b00.png)
 
 ## Tutorial
-[*Skip to GUI*](UI_Video#video-alignment)
+[*See set-up*](UI_Video#set-up-and-file-association)
 
-### Set-up and file association
+### Video Alignment
+
+#### Open the video scoring GUI 
+
+`nigeLab.libs.VidScorer(blockObj.Cameras(1))`
+* The three windows above should open up
+
+#### Load trials from the digital stream
+* Check the correct digital input under the "Block streams" expandable menu on the right side of the main panel
+* The blue high/low signal should appear in the same window after a moment of loading 
+* Check the "show trials" option near the bottom of the main panel and the digital signal should also be filled with a green color
+* Each green block represents a trial as you have determined it in the [set-up](UI_Video#set-up-and-file-association)
+
+### Metadata Tagging
+
+## Set-up and file association
 
 #### Set the event structure in `+defaults\Event.m` to recognize digital streams
 * As a default, there are `pars.BeginTrial` and `pars.EndTrial` structures which can be used to indicate the start and stop of a trial based on a digital input. You can change the names of these, the digital signals used to indicate an event, or whether that signal should be high/low/etc.  
@@ -35,15 +50,3 @@
 'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_1.mp4'};`
 
 `camObj = nigeLab.libs.nigelCamera(blockObj, path);`
-
-### Video Alignment
-
-#### Open the video scoring GUI 
-
-`nigeLab.libs.VidScorer(blockObj.Cameras(1))`
-* The three windows above should open up
-
-#### Check the correct digital input under the "Block streams" expandable menu on the right side of the main panel
-* The blue high/low signal should appear in the same window after a moment of loading 
-* If you check the show trials option near the bottom that digital signal should also be filled with a green color
-### Metadata Tagging
