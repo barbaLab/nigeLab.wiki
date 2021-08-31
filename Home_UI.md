@@ -4,7 +4,7 @@
 
 # User Interfaces #
 * **[nigelDash](UI_Main)**
-  + [Tutorial](UI_Sort#Tutorial)
+  + [Tutorial](UI_Main#Tutorial)
 * **[Naming Configuration](UI_NameConfig)**
   + [Tutorial](UI_NameConfig#Tutorial)
 * **[Spike Detection](UI_SD)**
