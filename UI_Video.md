@@ -7,14 +7,17 @@
 
 ### Set-up and file association
 
-#### Set the event structure in `+defaults\Event.m`
+#### Set the event structure in `+defaults\Event.m` to process digital streams
 * As a default, there are `pars.BeginTrial` and `pars.EndTrial` structures which can be used to indicate the start and stop of a trial based on a digital input. You can change the names of these, the digital signals used to indicate an event, or whether that signal should be high/low/etc.  
 * Make sure the name you are using for the digital input matches the stream name contained in the blockObj-- `blockObj.Streams.DigIO(1)` 
+
+#### Run event detection to automatically recognize trials based on the digital input
+`blockObj.doEventDetection`
 
 #### Match videos to corresponding blocks under `+defaults\Video.m`
 * Set `pars.HasVideo = true;` and input the folder containing the videos under `pars.VidFilePath`
 * `pars.UniqueKey.vars` should have the metadata from the video name that matches the metadata contained in the recording name 
-* `pars.NamingConvention` works to save the metadata from the video name similar to that done with parsing the initial tank [file name set-up](nigeLab_Suggestions_Naming)
+* `pars.NamingConvention` works to save the metadata from the video name similar to that done with parsing the [initial tank file name set-up](nigeLab_Suggestions_Naming)
 #### Run `blockObj.initVideos` to pair the videos to the respective block in pars
 * Check `blockObj.Cameras` for correct assignment which should result in a structure under the Meta property  with the number of cameras by the total number videos 
 #### Alternatively, you can pair them manually
@@ -23,15 +26,12 @@
 
 `camObj = nigeLab.libs.nigelCamera(blockObj,{path});`
 
-or with multiple video files for the block
+*or with multiple video files for the block*
 
 `path = {'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_0.mp4', 
 'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_1.mp4'};`
 
 `camObj = nigeLab.libs.nigelCamera(blockObj, path);`
-
-	Run the event detection function to automatically recognize trials based on the digital input you set in +defaults\Event.m as the default. This will make it easier to go from trial to trial and help speed up scoring.
-blockObj.doEventDetection
 
 
 ### Epoch Export
