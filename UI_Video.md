@@ -26,7 +26,7 @@ Magnifying glass  | Zoom in/out on streams
 Stretch mode  | Adjusts for syncing time-scales
 Sync mode  | Allows streams to be aligned
 
-*customize keys by accessing `+workflow\defaultVideoScoringHotkey.m`*
+*customize keys by accessing* `+workflow\defaultVideoScoringHotkey.m`
 
 #### Load trials from the digital stream
 * Check the correct digital input under the "Block streams" expandable menu on the right side of the main panel
