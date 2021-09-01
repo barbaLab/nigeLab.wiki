@@ -11,7 +11,22 @@
 #### Open the video scoring GUI 
 
 `nigeLab.libs.VidScorer(blockObj.Cameras(1))`
-* The three windows above should open up
+
+The three windows above should open up: a main panel with associated streams, the block video, and a platform for tagging trials and frames
+
+Tools  | Function
+--------------|------------------
+Double Green Arrows | Skips between trials
+Number Field | Jump to trial #
+Play/Stop Buttons | Control the video
+Scroll Bar | Adjust playback speed
+Blue Arrows | Advance/go back a frame
+Hand  | Pan along x-axis
+Magnifying glass  | Zoom in/out on streams
+Stretch mode  | Adjusts for syncing time-scales
+Sync mode  | Allows streams to be aligned
+
+*customize keys by accessing `+workflow\defaultVideoScoringHotkey.m`*
 
 #### Load trials from the digital stream
 * Check the correct digital input under the "Block streams" expandable menu on the right side of the main panel
@@ -19,7 +34,25 @@
 * Check the "show trials" option near the bottom of the main panel and the digital signal should also be filled with a green color
 * Each green block represents a trial as you have determined it in the [set-up](UI_Video#set-up-and-file-association)
 
-### Metadata Tagging
+#### Create a video stream for alignment with electrophysiologic data
+* Right-click on video streams on the right of the main panel and select “add stream from video”
+* Two new video frames will open— one to create a ROI box around a signal source which corresponds to the digital input and another to create a larger box as a normalization factor
+* Check the saved video stream in the expanding menu in the main panel to visualize as an orange line in main panel
+
+#### Align the data streams
+* Highlight streams with ctrl+click in their respective expanding menus
+* Select "sync mode" and shift the video stream
+* Drag orange line to overlap with the high/low points of the blue digital stream
+* Zoom in to increase the accuracy of the match particularly at the beginning of the block
+* If the synchronization is lost over the course of the recording despite aligning at the beginning, there is a mismatch in the timing of the camera
+* Select the "stretch mode" to alter camera timing to fit the digital stream
+* Return to "sync mode" to realign afterwards
+ 
+### Set labels/events
+* Clicking the plus sign under "Events" in the tagging window will flag and label a frame of interest
+* Clicking the plus sign under "Labels" in the tagging window will label the individual trial
+* Events and labels will appear only with the trial they are on
+* After progress is saved, the tags and their timestamps can be accessed in `blockObj.Events` 
 
 ## Set-up and file association
 
