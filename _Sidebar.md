@@ -28,16 +28,11 @@
 * **[Spike Sorting](UI_Sort)**
   + [Tutorial](UI_Sort#Tutorial)
   + [Shortcuts](UI_Sort#Shortcuts)
-* **[Video Interface](UI_Video)**
-  + [Tutorial](UI_Video_Tutorial)
-  + [Manual Alignment](UI_Video_AlignManual)
-    - [Shortcuts](UI_Video_AlignManual_Shortcuts)
-  + [Auto Alignment](UI_Video_AlignLED)
-    - [Shortcuts](UI_Video_AlignLED_Shortcuts)
-  + [Trial Export](UI_Video_TrialExport)
-    - [Shortcuts](UI_Video_TrialExport_Shortcuts)
-  + [Scoring](UI_Video_Scoring)
-    - [Shortcuts](UI_Video_Scoring_Shortcuts)
+* **[VidScorer](UI_Video)**
+  + [Tutorial](UI_Video#Tutorial)
+  + [Video Alignment](UI_Video#video-alignment)
+  + [Set Labels/Events](UI_Video#set-labelsevents)
+  + [Set-Up](UI_Video#set-up-and-file-association)
 ---
 ### [Acknowledgements](Home_Acknowledgements) ###
 * [Contributors](Acknowledge_Contributors)
