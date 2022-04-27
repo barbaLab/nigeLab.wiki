@@ -3,10 +3,10 @@
 
 ![VideoScorer interface. ](https://user-images.githubusercontent.com/23075957/165522740-88bb2663-aba0-45ff-9c63-b833e7cd075b.png)
 
-## Tutorial
-[*See set-up*](UI_Video#set-up-and-file-association)
+## Before starting
+Make sure to check the [setup tutorial](UI_Video#set-up-tutorial)
 
-### Video scoring GUI 
+## Video scoring GUI 
 
 `nigeLab.libs.VidScorer(blockObj.Cameras)`
 
@@ -37,12 +37,12 @@ A description of the available controls and their function is provided below:
 10. Stretch mode. Together with the Synch mode it is used to align the videos with the ePhys data.
 11. Synch mode. Together with the Stretch mode it is used to align the videos with the ePhys data.
 
-## Hotkeys
+### Hotkeys
 The most used controls can also be accessed by keyboard hotkeys, defined in the file `+workflow\defaultVideoScoringHotkey.m`. 
 Pressing `h` prints a formatted description of the current hotkeys configuration. 
 Hotkeys can also be used to add events to the current frame or labels the the current trial.
 
-## Video streams 
+### Video streams 
 Streams can be extracted from the video or can be imported externally and are used to align videos and electrophysiologic data. 
 The video extracted streams consist of normalized median luminance values computed and normalized over two user defined ROIs.
 Externally imported streams have to be saved in a matlab readable format and either provide a time vector or be consistent with the video length.
@@ -59,13 +59,14 @@ To add an external stream:
   * If it has two variables in it the system will assume one is data and the other is the time vector, which has to be called `time` or `t` 
   * If only one variable is present, the user will be prompted to either select another mat-file containing the time vector or to use the same time basis as the video.
 
-## Load trials from the digital stream
+## Setup Tutorial
+### Load trials from the digital stream
 * Check the correct digital input under the "Block streams" expandable menu on the right side of the main panel
 * The blue high/low signal should appear in the same window after a moment of loading 
 * Check the "show trials" option near the bottom of the main panel and the digital signal should also be filled with a green color
 * Each green block represents a trial as you have determined it in the [set-up](UI_Video#set-up-and-file-association)
 
-## Align videos and ePhys
+### Align videos and ePhys
 Through the **stretch** and **synch** functions videos and ePhys data can be aligned.
 * Plot the video-streams to be used for alignment using their context-menu
 * Select **Synch** by clicking the corresponding button. 
@@ -110,7 +111,7 @@ Example:
 `blockObj.doEventDetection`
 
 ## Initialize videos
-# Match videos to the corresponding block: organize videos and properly set `+defaults\Video.m`
+### Match videos to the corresponding block: organize videos and properly set `+defaults\Video.m`
 A method is provided to parse the video names and automatically match them to the correct block. The are several ways to organize videos compatibly with this feature:
 #### A) Videos are placed in subfolders, depending on the camera they were sourced from
 In this case all the metadata will be sourced from the folders name, thus not requiring strict naming of each individual video file. The video files still need to be named in a way that makes them sortable, but the actual naming can be arbitrary (e.g. the GoPro naming scheme). An ordering function should be provided to match this naming scheme. 
