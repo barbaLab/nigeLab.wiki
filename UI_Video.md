@@ -59,13 +59,6 @@ To add an external stream:
   * If it has two variables in it the system will assume one is data and the other is the time vector, which has to be called `time` or `t` 
   * If only one variable is present, the user will be prompted to either select another mat-file containing the time vector or to use the same time basis as the video.
 
-## Setup Tutorial
-### Load trials from the digital stream
-* Check the correct digital input under the "Block streams" expandable menu on the right side of the main panel
-* The blue high/low signal should appear in the same window after a moment of loading 
-* Check the "show trials" option near the bottom of the main panel and the digital signal should also be filled with a green color
-* Each green block represents a trial as you have determined it in the [set-up](UI_Video#set-up-and-file-association)
-
 ### Align videos and ePhys
 Through the **stretch** and **synch** functions videos and ePhys data can be aligned.
 * Plot the video-streams to be used for alignment using their context-menu
@@ -86,7 +79,7 @@ Through the **stretch** and **synch** functions videos and ePhys data can be ali
 * Events and Labels can be modified or deleted from the context menu
 * After progress is saved, the tags and their timestamps can be accessed in `blockObj.Events` 
 
-
+# Setup Tutorial
 ## Parse trials from Block
 
 #### Set the event structure in `+defaults\Event.m` to recognize digital streams
