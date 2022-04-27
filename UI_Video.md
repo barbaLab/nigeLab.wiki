@@ -1,4 +1,4 @@
-# VidScorer #
+# Video Scorer #
 > _Tag video frames and trials with metadata and synchronize videos with electrophysiologic data._  
 
 ![VideoScorer interface. ](https://user-images.githubusercontent.com/23075957/165522740-88bb2663-aba0-45ff-9c63-b833e7cd075b.png)
