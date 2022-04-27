@@ -6,9 +6,7 @@
 ## Tutorial
 [*See set-up*](UI_Video#set-up-and-file-association)
 
-### Video Alignment
-
-#### Open the video scoring GUI 
+### Video scoring GUI 
 
 `nigeLab.libs.VidScorer(blockObj.Cameras)`
 
@@ -87,32 +85,124 @@ Through the **stretch** and **synch** functions videos and ePhys data can be ali
 * Events and Labels can be modified or deleted from the context menu
 * After progress is saved, the tags and their timestamps can be accessed in `blockObj.Events` 
 
-## Set-up and file association
+
+## Parse trials from Block
 
 #### Set the event structure in `+defaults\Event.m` to recognize digital streams
-* As a default, there are `pars.BeginTrial` and `pars.EndTrial` structures which can be used to indicate the start and stop of a trial based on a digital input. You can change the names of these, the digital signals used to indicate an event, or whether that signal should be high/low/etc.  
-* Make sure the name you are using for the digital input matches the stream name contained in the blockObj-- `blockObj.Streams.DigIO(1)` 
+A method is provided to automatically parse events from rising and falling edges of a digital input stream
+* As a default, the configuration file `+defaults\Event.m` is set so as to catch the start and stop of a trial based on a digital input a+d respectively call these two events `BeginTrial` and `EndTrial`.
+* For each event a structure is defined, whose name corresponds to the given name of the event. Inside this structure some parameters are defined: 
+  * Source -> [string or char array], the name of the Block's stream used to parse the event `blockObj.Streams.DigIO`
+  * DetectionType -> [`'Rising'` or `'Falling'`], it defines the type of edge associated with this event.
+  * Debounce -> [double], 
+  * Tag -> [string or char array], a short name.
+
+Example:
+```matlab
+ pars.BeginTrial = struct('Source','trial-running',...
+                    `'DetectionType','Rising',...
+                    `'Debounce',0,...
+                    `'Tag','BTrial');
+```
+
 
 #### Run event detection to segment trials based on the digital input
 `blockObj.doEventDetection`
 
-#### Match videos to corresponding blocks under `+defaults\Video.m`
-* Set `pars.HasVideo = true;` and input the folder containing the videos under `pars.VidFilePath`
-* `pars.UniqueKey.vars` should have the metadata from the video name that matches the metadata contained in the recording name 
-* `pars.NamingConvention` works to save the metadata from the video name similar to that done with parsing the [initial tank file name set-up](nigeLab_Suggestions_Naming)
+## Initialize videos
+# Match videos to the corresponding block: organize videos and properly set `+defaults\Video.m`
+A method is provided to parse the video names and automatically match them to the correct block. The are several ways to organize videos compatibly with this feature:
+#### A) Videos are placed in subfolders, depending on the camera they were sourced from
+In this case all the metadata will be sourced from the folders name, thus not requiring strict naming of each individual video file. The video files still need to be named in a way that makes them sortable, but the actual naming can be arbitrary (e.g. the GoPro naming scheme). An ordering function should be provided to match this naming scheme. 
+Scenario 1: One folder per animal, one folder per camera
+```
+Videos
+|__ Animal1
+|  |__ Animal1_Therapy1_Date_CamA
+|  |   |__ Video1.mp4
+|  |   |__ ...
+|  |   |__ VideoZ.mp4
+|  |
+|  |__ Animal1_TherapyX_Date_CamY
+|      |__ Video1.mp4
+|      |__ VideoZ.mp4
+|
+|__ AnimalN
+   |__ AnimalN_Therapy1_Date_CamA
+```
+Scenario 2:  All animals, one folder per camera
+```
+Videos
+ |__ Animal1_Therapy1_Date_CamY
+ |   |__ Video1.mp4
+ |   |__ ...
+ |   |__ VideoZ.mp4
+ |
+ |__ AnimalN_TherapyX_Date_CamY
+     |__ Video1.mp4
+     |__ ...
+     |__ VideoZ.mp4
+```
+
+#### B) All videos are placed in one folder
+In this case all the metadata will be sourced from the video names, which will require strict naming with also an ordering field.
+
+Scenario 3: All together
+```
+Videos
+ |__ Animal1_Therapy1_Date_CamA_Video1.mp4
+ |__ Animal1_Therapy1_Date_CamA_Video2.mp4
+ |__ Animal1_Therapy2_Date_CamA_Video1.mp4
+ |__ Animal1_Therapy2_Date_CamA_Video2.mp4
+ |__ ...
+ |__ AnimalN_TherapyX_Date_CamY_VideoZ.mp4
+```
+#### Set `+defaults\Video.m`
+* Set `pars.HasVideo = true;` 
+* Input the top folder containing the videos under `pars.VidFilePath` (in the examples above it would be `Videos`)
+* In `pars.UniqueKey.vars` insert the name of Block's metadata variables that will be concatenated and used to match the video names
+* `pars.NamingConvention` works to save the metadata from the video name in a similar way to what is done with parsing of the [initial tank file name set-up](nigeLab_Suggestions_Naming)
+* If a custom sorting function is needed (Scenario 1 and 2) input it as a handle in `pars.CustomSort`
+* If the videos are sorted depending on a piece of metadata derived from the naming (Scenario 3), set the corresponding field in `pars.GroupingVar`
+
+Example, scenario 1 and 2
+```matlab
+pars.UniqueKey.vars = {'AnimalID','Therapy','Date'};
+pars.UniqueKey.cat = '_';
+pars.NamingConvention={'$AnimalID','$Therapy','$Date','$CameraID'};
+pars.FileExt = '.MP4';
+pars.Delimiter   = '_'; 
+pars.SpecialMeta = struct;
+pars.SpecialMeta.SpecialVars = {'VideoID'}; 
+pars.SpecialMeta.VideoID.cat = '-';
+pars.SpecialMeta.VideoID.vars = {'AnimalID','Phase','RecDate','CameraID'};
+
+pars.GroupingVar = 'CameraID';
+pars.IncrementingVar = '';
+pars.CustomSort = @nigeLab.utils.orderGoProVideos;
+```
+
+Example, scenario 3. Only reporting the differences from above
+```matlab
+pars.NamingConvention={'$AnimalID','$Phase','$RecDate','$CameraID','$Counter'};
+pars.IncrementingVar = 'Counter';
+pars.CustomSort = [];
+
+```
 
 #### Run `blockObj.initVideos` to pair the videos to the respective block in pars
-* Check `blockObj.Cameras` for correct assignment which should result in a structure under the Meta property  with the number of cameras by the total number videos 
+* Check `blockObj.Cameras` for correct assignment. There should be one nigelCamera object for each different camera associated with the block. Each object should have a struct-array under the Meta property with the number of elements matching the number of videos recorded by this camera.
 
 #### Alternatively, you can pair them manually
 
-`path = fullfile('K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder','R20-99_2020_1_11_0_Left_A_0.mp4');`
-
-`camObj = nigeLab.libs.nigelCamera(blockObj,{path});`
+```matlab
+path = fullfile('K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder','R20-99_2020_1_11_0_Left_A_0.mp4');
+camObj = nigeLab.libs.nigelCamera(blockObj,{path});
+```
 
 *or with multiple video files for the block*
-
-`path = {'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_0.mp4', 
-'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_1.mp4'};`
-
-`camObj = nigeLab.libs.nigelCamera(blockObj, path);`
+```matlab
+path = {'K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_0.mp4',
+K:\Rat\Video\UnilateralReach\Experimental_Folder\Animal_Folder\R20-99_2020_1_11_0_Left_A_1.mp4'};
+camObj = nigeLab.libs.nigelCamera(blockObj, path);
+```
