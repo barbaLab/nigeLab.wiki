@@ -172,14 +172,19 @@ Mixing _numeric_ and `'Key'`-based indexing for a **single** index argument is *
 ## Meta-based Indexing ##
 > Use the Metadata stored in the `.Meta` property to select the correct `Animal` or `Block` object(s)
 + Metadata filtering follows matlab's `Name-Value comma-separated syntax`.
-+ If no field with the diven name is present in the .Meta struct, an `Unrecognized field name` error is raised.
-+ When more then one filter is included (i.e. more then one Name-Value pair), they are concatenated with a logical &
-+ When more then one filter is included (i.e. more then one Name-Value pair), they need to be wrapped in cell array
++ If no field with the given name is present in the .Meta struct, an `Unrecognized field name` error is raised.
++ When more then one filter is included (i.e. more then one Name-Value pair), they are concatenated with a logical &.
++ When more then one filter is included (i.e. more then one Name-Value pair), they need to be wrapped in cell array.
++ This indexing can be applied to arrays of `nigelObj` as well. In this case the array is treated equally to a single object on the above level.
 
 ### Example 11###
 ```Matlab
 A = tankObj{'Species','Rat'};
+allAnimals = tankObj.Children;
+A = allAnimals {'Species','Rat'};
+
 A2 = tankObj{{'Species','Rat','ElectrodeLayout','X'}};
+A2 = allAnimals{{'Species','Rat','ElectrodeLayout','X'}};
 ``` 
 In A we have all animals with a field .Meta.Species == 'Rat', while in A2 we have all the rats that have the ElectrodeLayout 'X'.
 > Note! Nigel doesn't like when the .Meta strutures are not uniform. All `Animal` objects should have the same fields in .Meta and all `Block` objects should have the same fields in .Meta. 
@@ -190,9 +195,11 @@ You can go on and index the blocks as well, directly from the tank level.
 B = tankObj{{'Species','Rat'},{'RecDate','19700101'}};
 ```
 This will return in B all the `Block` objects with 'RecDate' equals to '19700101' collected from all the `Animal` objects wirh 'Species' equal to 'Rat'.
-[Asymmetric indexing](asymmetric-indxing) is not supperted for Meta-based indexing (yet).
+[Asymmetric indexing](#asymmetric-indxing) is not supperted for Meta-based indexing (yet).
 
-### blockObj###
+
+
+### Special blockObj indexing###
 > We gazed far too long into the abyss
 > 
 > * By using `{}` in conjunction with [`nigeLab.defaults.Shortcuts`](#Configuring-Shortcuts), it is possible to directly reference `Block` elements two levels below the `Block` hierarchical level.
@@ -207,7 +214,7 @@ This will return in B all the `Block` objects with 'RecDate' equals to '19700101
     - **`subfields`**: A cell array of char arrays, each starting with a **[`FieldType`](nigeLab_Concepts_FieldType)** (e.g. `'Channels'`) and listing in order the `'.'`-indexed fields to get to the _Shortcut_.
     - **`indexable`**: A logical array that must have the same number of elements as its corresponding `subfields` entry. Each logical element indicates that its corresponding `subfields` entry requires `()`-based numeric indexing (if `true`) or not. 
 
-### Example 11 ###
+### Example 13 ###
 > Access the first 100 samples in the `'Raw'` data of the channel `iCh`  
 ```Matlab
 % Typical, boring "hooman" way:
@@ -236,7 +243,7 @@ snippet2 = blockObj{'x',iCh,1:100};
 * In this example, `snippet1` and `snippet2` are equivalent.  
   + Notice that the _Shortcut_ keyword is the **same** as the corresponding `field` in the _Shortcuts_ `struct`, but does not need to correspond to any existing field in the `Block` object or relate in any way to its **[`Fields`](nigeLab_Concepts_Field)**.  
 
-### Example 12 ###
+### Example 14 ###
 > Use [_Shortcuts_](#Configuring-Shortcuts) to access samples of a digital stream.  
 ```Matlab
 % Inferior "hooman" method:
@@ -265,7 +272,7 @@ snippet2 = blockObj{'io',k,1:100};
 > Use even more compact indexing syntax  
 * Fields in `Channels` **[`FieldType`](nigeLab_Concepts_FieldType)** defined in **[`Fields`](nigeLab_Concepts_Field)** of the `Block.m` [default file](nigeLab_defaults#Blockm) may be indexed **directly** from `Block`.  
 
-#### Example 13 ####
+#### Example 15 ####
 > Use two `()`-based indices instead of three:  
 ```Matlab
 % For Nigel, when he is feeling sensible:
@@ -283,7 +290,7 @@ snippet2 = blockObj.raw(iCh,1:100);
 > Return identically indexed elements using a single array. 
 * This may be convenient when you are accessing something like `Raw` data, which should have an identical number of samples for each amplifier channel of a given recording (`Block`).
 
-#### Example 14 ####
+#### Example 16 ####
 > Return the first ten samples from the first two channels. 
 ```Matlab
 % Infuriatingly verbose "hooman" method:
@@ -302,7 +309,7 @@ snippet2 = blockObj{'raw',[1,2], 1:10};
   * This makes it possible to return different numbers of elements from an array.
     + This is particularly useful, for example, if you think different [`Channels`](#nigeLab_Concepts_FieldType#Channels) sub-fields should return different numbers of elements based on indexing derived elsewhere.
 
-#### Example 15 ####
+#### Example 17 ####
 > Return the first sample from channel 1, and the first two samples from channel 2.  
 ```Matlab
 % Nigel would be unlikely to use it this way:
@@ -310,7 +317,7 @@ C = blockObj{'raw',[1,2],{1,[1,2]}};
 ``` 
 * This returns a `cell array` in `C`, which the first sample from channel 1 in its first `cell` and the first two samples from channel 2 in its second `cell`.
 
-#### Example 16 ####
+#### Example 18 ####
 ```Matlab
 % Nigel would do this though:
 C = blockObj{'spikes',[1,2],{1,[1,2]}}; % Spikes likely to have different # per channel
