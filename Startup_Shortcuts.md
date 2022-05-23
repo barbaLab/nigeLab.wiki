@@ -2,7 +2,7 @@
 > _Easier indexing to prevent cumbersome array references and iterations._
 
 ## Summary ##
-By exploiting the `subsref` methods of `Tank`, `Animal` and [`Block`](nigeLab_Concepts_Parsing#Block) it is possibile to use the `{}` operator to quickly access the needed `nigelObjs` without having to navigate the full data structure.
+By exploiting the `subsref` methods of `Tank`, `Animal` and `Block` it is possibile to use the `{}` operator to quickly access the needed `nigelObjs` without having to navigate the full data structure.
 That means that you can: 
 + access `Block` and `Animal` objects directly from the `Tank` level
 + access the needed data directly from the block
