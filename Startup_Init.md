@@ -11,7 +11,7 @@ Or you can use the selection UI a point the system to the recordings folder and 
 `tankObj = nigeLab.Tank(); `
 
 You can also initialize single animals or single blocks:
-```
+```matlab
 rawAnimalPath = fullfile('recdrive/tankname/ANIMAL-ID/');
 tankProcessedPath = fullfile('processeddrive/tankname/');
 aniamlObj= nigeLab.Animal(rawAnimalPath, tankProcessedPath);
