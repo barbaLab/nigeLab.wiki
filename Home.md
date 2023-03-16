@@ -12,6 +12,7 @@ We built a package for **Matlab** that organizes and tracks experimental data an
     - remote job submission capabilities
   + spike detection and sorting (with **[auto-clustering](Block_doAutoClustering)** and **[curation tools](UI_Sort)**)
   + **[Metadata](nigeLab_Parsing)** tracking for easily comparing combinations of experimental factors
+  + Video-ePhys  coregistration and frame labelling for behaviour analysis 
 
 ### Can I use `nigeLab`?
 * We have not tested all use-cases; in general requirements are:
