@@ -103,6 +103,11 @@ Example:
 #### Run event detection to segment trials based on the digital input
 `blockObj.doEventDetection`
 
+#### Trial mask
+Trials can be _masked_ if needed. A mask can be set with `blockObj.setTrialMask(MaskingArray)` method. `MaskingArray` can either be a logical vector the same length as number of trials, a numeric vector with trials' indexes or it can be omitted (or an empty vector) to restore default.
+
+When masked a trial appears as a yellow rectangle in the VideoScorer and cannot be jumped to with shortcuts or buttons.
+
 ## Initialize videos
 ### Match videos to the corresponding block: organize videos and properly set `+defaults\Video.m`
 A method is provided to parse the video names and automatically match them to the correct block. The are several ways to organize videos compatibly with this feature:
